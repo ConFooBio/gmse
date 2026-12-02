@@ -339,6 +339,7 @@ make_costs <- function(AGENTS, RESOURCES, res_opts, lnd_opts, min_cost){
     agent_IDs     <- c(-2, -1, unique(AGENTS[,1]) );
     agent_number  <- length(agent_IDs);
     res_types     <- unique(RESOURCES[,2:4]);
+    res_types     <- res_types[order(res_types[,1], res_types[,2], res_types[,3]),, drop = FALSE];
     
     COST_LIST <- NULL;
     
@@ -391,6 +392,7 @@ make_utilities <- function(AGENTS, RESOURCES){
     agent_IDs     <- c(-2, -1, unique(AGENTS[,1]) );
     agent_number  <- length(agent_IDs);
     res_types     <- unique(RESOURCES[,2:4]);
+    res_types     <- res_types[order(res_types[,1], res_types[,2], res_types[,3]),, drop = FALSE];
     
     UTIL_LIST <- NULL;
     
@@ -467,6 +469,7 @@ make_interaction_array <- function(RESOURCES, LAND, res_consume = 0.5,
                                    consume_surv = 0, consume_repr = 0, 
                                    times_feeding = 1){
     resource_types  <- unique(RESOURCES[,2:4]);
+    res_types       <- res_types[order(res_types[,1], res_types[,2], res_types[,3]),, drop = FALSE];
     resource_count  <- dim(resource_types)[1];
     landscape_count <- dim(LAND)[3] - 2; # Maybe put all of them in later?
     total_dims      <- resource_count + landscape_count;
@@ -512,6 +515,7 @@ make_interaction_array <- function(RESOURCES, LAND, res_consume = 0.5,
 make_interaction_table <- function(RESOURCES, LAND){
     
     resource_types      <- unique(RESOURCES[,2:4]);
+    res_types     <- res_types[order(res_types[,1], res_types[,2], res_types[,3]),, drop = FALSE];
     resource_part       <- matrix(data=0, nrow=dim(resource_types)[1], ncol=4);
     resource_part[,2:4] <- resource_types;
     
