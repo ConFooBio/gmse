@@ -2576,10 +2576,18 @@ get_old_costs <- function(arg_list){
     user_places <- which(arg_list[["AGENTS"]][, 2] > 0);
     old_costs   <- sum(arg_list[["COST"]][, 8:cols_cost, user_places]);
     if( is.null(arg_list[["basic_output"]]) == FALSE ){
-        al_bo_mr     <- arg_list[["basic_output"]][["manager_results"]][1, 2:6];
-        cost_vector  <- as.vector(al_bo_mr);
-        cost_vector[is.na(cost_vector)] <- 100001;
-        arg_list[["COST"]][1, 8:12, 2:lays_cost] <- cost_vector;
+        al_bo_mr     <- arg_list[["basic_output"]][["manager_results"]];
+        for(i in 1:nrow(al_bo_mr)){
+            bo_mr_type <- al_bo_mr[i,1];
+            bo_mr_costs <- al_bo_mr[i,2:6];
+            cost_vector <- as.vector(bo_mr_costs);
+            cost_vector[is.na(cost_vector)] <- 100001;
+            target_rows <- which(arg_list[["ACTION"]][,1,2]== -2 &
+                                    arg_list[["ACTION"]][,2,2] == bo_mr_type);
+            for(j in target_rows){
+                arg_list[["COST"]][j, 8:12, 2:lays_cost] <- cost_vector;
+            }
+        }
     }
     return(arg_list);
 }
