@@ -2594,11 +2594,20 @@ get_old_actions <- function(arg_list){
         act_vector  <- as.vector(tot_actions[2:6]);
         act_vector[is.na(act_vector)] <- 0;
         arg_list[["ACTION"]][1,8:12,2] <- act_vector;
-        al_bo_mr   <- arg_list[["basic_output"]][["manager_results"]][1, 2:6];
-        man_vector <- as.vector(al_bo_mr);
-        man_vector[is.na(man_vector)]  <- arg_list[["GMSE"]][["minimum_cost"]];
-        arg_list[["ACTION"]][3,8:13,1] <- c(man_vector, 
-                                          arg_list[["GMSE"]][["minimum_cost"]]);
+        al_bo_mr   <- arg_list[["basic_output"]][["manager_results"]];
+        for(i in 1:nrow(al_bo_mr)){ 
+            bo_mr_type <- al_bo_mr[i,1]; # Resource type
+            bo_mr_costs <- al_bo_mr[i, 2:6]; # Costs 
+            man_vector <- as.vector(bo_mr_costs);
+            man_vector[is.na(man_vector)]  <- arg_list[["GMSE"]][["minimum_cost"]];
+            target_rows <- which (arg_list[["ACTION"]][,1,1] == 1 &
+                                     arg_list[["ACTION"]][,2,1] == bo_mr_type);
+            for(j in target_rows){
+                arg_list[["ACTION"]][j, 8:13, 1] <- c(man_vector,
+                                                               arg_list[["GMSE"]][["minimum_cost"]]); 
+            }
+            
+        }
     }
     return(arg_list);
 }
