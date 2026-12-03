@@ -2531,18 +2531,18 @@ set_action_array <- function(arg_list){
         mbpos          <- which(arg_name == "manager_budget");
         manager_budget <- arg_list[[mbpos]];
     }
-    stakeholder_rows             <- 2:dim(ACTION)[3];
-    manager_row                  <- 1;
-    ACTION[1, 5, manager_row]    <- manage_target;
-    ACTION[3, 5:7 , manager_row] <- 0;
+    stakeholder_layers             <- 2:dim(ACTION)[3];
+    manager_layer                  <- 1;
+    ACTION[1, 5, manager_layer]    <- manage_target;
+    ACTION[3, 5:7 , manager_layer] <- 0;
     if(land_ownership == TRUE){ # Set up utilities for land owning farmers
-        ACTION[1, 5, stakeholder_rows]   <- 0;
-        ACTION[2, 5, stakeholder_rows]   <- 100;
-        ACTION[1, 6:7, stakeholder_rows] <- 1;
-        ACTION[2, 6:7, stakeholder_rows] <- 1;
+        ACTION[1, 5, stakeholder_layers]   <- 0;
+        ACTION[2, 5, stakeholder_layers]   <- 100;
+        ACTION[1, 6:7, stakeholder_layers] <- 1;
+        ACTION[2, 6:7, stakeholder_layers] <- 1;
     }else{                      # Set up utilities for hunters of resources
-        ACTION[1, 5, stakeholder_rows]   <- -1;
-        ACTION[2, 5, stakeholder_rows]   <- 0;
+        ACTION[1, 5, stakeholder_layers]   <- -1;
+        ACTION[2, 5, stakeholder_layers]   <- 0;
     }
     arg_list[[agent_pos]][,17]     <- user_budget;
     arg_list[[agent_pos]][1,17]    <- manager_budget;
