@@ -2485,6 +2485,9 @@ update_para_vec <- function(arg_list){
     if("PARAS" %in% arg_name == TRUE){
         arg_list[["PARAS"]][33]  <- floor(sum(arg_list[["resource_vector"]]));
         arg_list[["PARAS"]][100] <- arg_list[["observation_vector"]][1];
+        res_types                <- nrow(unique(arg_list[["resource_array"]][,2:4]))
+        arg_list[["PARAS"]][61]  <- res_types + 1; # number of rows in the lookup table = number of unique resource types + landscape
+        arg_list[["PARAS"]][67]  <- res_types; # number ofrows for setting action costs = number of unique res types
     }
     return(arg_list);
 }
@@ -2533,16 +2536,19 @@ set_action_array <- function(arg_list){
     }
     stakeholder_layers             <- 2:dim(ACTION)[3];
     manager_layer                  <- 1;
-    ACTION[1, 5, manager_layer]    <- manage_target;
-    ACTION[3, 5:7 , manager_layer] <- 0;
+    res_rows                       <- which(ACTION[, 1, manager_layer] == -2); 
+    land_rows                      <- which(ACTION[, 1, manager_layer] == -1);
+    man_rows                       <- which(ACTION[, 1, manager_layer] == 1);
+    ACTION[res_rows, 5, manager_layer]    <- manage_target;
+    ACTION[man_rows, 5:7 , manager_layer] <- 0;
     if(land_ownership == TRUE){ # Set up utilities for land owning farmers
-        ACTION[1, 5, stakeholder_layers]   <- 0;
-        ACTION[2, 5, stakeholder_layers]   <- 100;
-        ACTION[1, 6:7, stakeholder_layers] <- 1;
-        ACTION[2, 6:7, stakeholder_layers] <- 1;
+        ACTION[res_rows, 5, stakeholder_layers]   <- 0;
+        ACTION[land_rows, 5, stakeholder_layers]   <- 100;
+        ACTION[res_rows, 6:7, stakeholder_layers] <- 1;
+        ACTION[land_rows, 6:7, stakeholder_layers] <- 1;
     }else{                      # Set up utilities for hunters of resources
-        ACTION[1, 5, stakeholder_layers]   <- -1;
-        ACTION[2, 5, stakeholder_layers]   <- 0;
+        ACTION[res_rows, 5, stakeholder_layers]   <- -1;
+        ACTION[land_rows, 5, stakeholder_layers]   <- 0;
     }
     arg_list[[agent_pos]][,17]     <- user_budget;
     arg_list[[agent_pos]][1,17]    <- manager_budget;
